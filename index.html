@@ -310,6 +310,16 @@ header{background:rgba(11,35,24,.95); border-bottom:2px solid var(--gold);}
 .saludo{font-family:'Fraunces',serif; font-size:1.3rem; color:var(--gold); text-align:center; margin-bottom:24px;}
 @media (prefers-reduced-motion:reduce){.lights::after,.hero::before{animation:none;}}
 </style>
+<style id="ajuste-productos">
+/* Las fotos se adaptan solas a su cuadro y los productos quedan centrados */
+.grid{display:flex; flex-wrap:wrap; justify-content:center;}
+.card{width:260px; max-width:100%;}
+.card-photo{aspect-ratio:4/3; background:var(--paper-dim);}
+.card-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center;}
+.card-body{text-align:center;}
+.price-row, .cat-group-title{justify-content:center;}
+@media (max-width:600px){.card{width:340px;}}
+</style>
 </head>
 <body>
 
