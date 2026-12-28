@@ -282,6 +282,34 @@
   }
   }
 </style>
+<style id="tema-fiestas">
+/* Tema de Navidad y Año Nuevo: borrar este bloque para volver a los colores de siempre */
+:root{--ink:#0b2318;--charcoal:#10301f;--charcoal-soft:#173b28;--paper:#fbf8f1;--paper-dim:#e6eee6;
+  --red:#b3121f;--red-deep:#870d17;--gold:#e8bd57;--muted:#abc0b1;}
+header{background:rgba(11,35,24,.95); border-bottom:2px solid var(--gold);}
+.lights{position:absolute; left:0; right:0; top:100%; height:18px; pointer-events:none; border-top:2px solid #06150e;}
+.lights::before,.lights::after{content:""; position:absolute; inset:0; background-size:96px 18px; background-repeat:repeat-x;}
+.lights::before{background-image:radial-gradient(5px 8px at 12px 8px,#ff4b55 90%,transparent),radial-gradient(5px 8px at 60px 8px,#55c8ff 90%,transparent);}
+.lights::after{background-image:radial-gradient(5px 8px at 36px 8px,#ffd34d 90%,transparent),radial-gradient(5px 8px at 84px 8px,#63e486 90%,transparent); animation:titilar 1.8s ease-in-out infinite alternate;}
+@keyframes titilar{to{opacity:.3}}
+.hero{background:radial-gradient(ellipse 700px 420px at 82% -10%,rgba(179,18,31,.55),transparent 62%),var(--ink);}
+.hero .container{position:relative; z-index:1;}
+.hero::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.55;
+  background-image:radial-gradient(2.5px 2.5px at 30px 40px,#fff 90%,transparent),radial-gradient(1.5px 1.5px at 130px 110px,#fff 90%,transparent),radial-gradient(2px 2px at 80px 170px,#fff 90%,transparent);
+  background-size:190px 200px; animation:nevar 14s linear infinite;}
+@keyframes nevar{to{background-position:0 200px}}
+.hero::after{content:""; position:absolute; top:24px; right:3%; width:220px; height:220px; border-radius:50%; pointer-events:none; opacity:.6;
+  background:repeating-conic-gradient(var(--gold) 0 2deg,transparent 2deg 18deg);
+  -webkit-mask:radial-gradient(circle,transparent 30%,#000 34%,transparent 70%); mask:radial-gradient(circle,transparent 30%,#000 34%,transparent 70%);}
+.hero h1 em{color:var(--gold);}
+.stamp{background:var(--red);}
+.catalog-head{padding:22px 0 18px;}
+.cat-group-title{border-bottom:2px solid rgba(232,189,87,.45);}
+.cat-group-title h2::before{content:"✦ "; color:var(--gold);}
+.card::before{content:""; height:8px; flex-shrink:0; background:repeating-linear-gradient(-45deg,var(--red) 0 10px,#fff 10px 20px);}
+.saludo{font-family:'Fraunces',serif; font-size:1.3rem; color:var(--gold); text-align:center; margin-bottom:24px;}
+@media (prefers-reduced-motion:reduce){.lights::after,.hero::before{animation:none;}}
+</style>
 </head>
 <body>
 
@@ -301,16 +329,17 @@
       </a>
     </div>
   </div>
+  <div class="lights" aria-hidden="true"></div>
 </header>
 
 <section class="hero">
   <div class="container">
     <div>
       <div class="hero-head">
-        <div class="stamp"><span>Calidad garantizada</span></div>
+        <div class="stamp"><span>Felices fiestas 2027</span></div>
       </div>
-      <h1>Carne fresca,<em>directo a su mesa.</em></h1>
-      <p class="lead">Res, cerdo, pollo, pescado y embutidos seleccionados a diario. Arme su pedido aquí abajo y lo confirmamos por WhatsApp en minutos.</p>
+      <h1>Celebre el Año Nuevo<em>con carne fresca.</em></h1>
+      <p class="lead">Res, cerdo, pollo, pescado y embutidos para los tamales, el asado y la cena de fin de año. Arme su pedido aquí abajo y lo confirmamos por WhatsApp en minutos.</p>
       <div class="hero-ctas">
         <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
         <a href="https://wa.me/50683215567" target="_blank" rel="noopener" class="btn btn-ghost">Escribir por WhatsApp</a>
@@ -364,6 +393,7 @@
 
 <footer>
   <div class="container">
+    <p class="saludo">🎄 ¡Felices fiestas y próspero Año Nuevo 2027! 🎆</p>
     <div class="footer-grid">
       <div>
         <h4>Carnes de Calidad</h4>
@@ -398,7 +428,7 @@
     { id:"pechuga-entera", name:"Pechuga Entera", cat:"pollo", price:3250, img:"pechuga-entera.jpg", desc:"Pechuga de pollo entera, jugosa y versátil para cualquier receta de la semana." },
     { id:"chuleta-ahumada", name:"Chuleta Ahumada", cat:"cerdo", price:4990, img:"chuleta-ahumada.jpg", desc:"Chuleta de cerdo ahumada con sabor intenso, perfecta para la parrilla o el sartén." },
     { id:"pechuga-deshuesada", name:"Pechuga Deshuesada", cat:"pollo", price:3900, img:"pechuga-deshuesada.jpg", desc:"Pechuga de pollo sin hueso, práctica y rápida de preparar en cualquier corte." },
-    { id:"muslo-deshuesado", name:"Muslo Deshuesado", cat:"pollo", price:2950, img:"muslo-deshuesado.jpg", desc:"Muslo de pollo deshuesado, tierno y jugoso. Perfecto para guisos, rellenos o la plancha." },
+    { id:"muslo-deshuesado", name:"Muslo Deshuesado", cat:"pollo", price:3390, img:"muslo-deshuesado.jpg", desc:"Muslo de pollo deshuesado, tierno y jugoso. Perfecto para guisos, rellenos o la plancha." },
     { id:"muslo-entero", name:"Muslo Entero", cat:"pollo", price:1690, img:"muslo-entero.jpg", desc:"Muslo de pollo con hueso, sabroso y jugoso. Ideal para sofritos, guisos y caldos." },
     { id:"chuleta-rinonada", name:"Chuleta Riñonada", cat:"cerdo", price:3490, img:"chuleta-rinonada.jpg", desc:"Chuleta de cerdo riñonada, jugosa y con hueso. Ideal para freír o asar a la parrilla." },
     { id:"papa-congelada", name:"Papa Congelada", cat:"otros", price:1495, note:"Bolsa 2.5 kg: ₡3.475", img:"papa-congelada.jpg", desc:"Papas congeladas prefritas, listas para freír u hornear como acompañamiento." },
